@@ -17,14 +17,14 @@ html
     src="https://static-m.meteo.cat/ginys/mapaRadar?language=ca&color=2c3e50&target=_blank"
     title="Última imatge de radar"
     frameborder="0" style="border:0" scrolling="no"
-    width="396" height="412"></iframe>
+    width=100% height="412"></iframe>
 
   <p id="estat"></p>
 
   <script>
     const iframe = document.getElementById('radar');
     const base = iframe.src;
-    const MINUTS = 6; // el radar s'actualitza cada ~6 min
+    const MINUTS = 1; // el radar s'actualitza cada ~1 min
 
     function refresca() {
       const sep = base.includes('?') ? '&' : '?';
