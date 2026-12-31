@@ -1,0 +1,40 @@
+html
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar meteorològic - Meteocat</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin: 2rem; }
+    iframe { border: 0; max-width: 100%; }
+  </style>
+</head>
+<body>
+  <h1>Radar del Meteocat</h1>
+
+  <iframe id="radar"
+    src="https://static-m.meteo.cat/ginys/mapaRadar?language=ca&color=2c3e50&target=_blank"
+    title="Última imatge de radar"
+    frameborder="0" style="border:0" scrolling="no"
+    width="396" height="412"></iframe>
+
+  <p id="estat"></p>
+
+  <script>
+    const iframe = document.getElementById('radar');
+    const base = iframe.src;
+    const MINUTS = 6; // el radar s'actualitza cada ~6 min
+
+    function refresca() {
+      const sep = base.includes('?') ? '&' : '?';
+      iframe.src = base + sep + '_t=' + Date.now(); // evita la memòria cau
+      document.getElementById('estat').textContent =
+        'Última recàrrega: ' + new Date().toLocaleTimeString('ca-ES');
+    }
+
+    refresca();
+    setInterval(refresca, MINUTS * 60 * 1000);
+  </script>
+</body>
+</html>
